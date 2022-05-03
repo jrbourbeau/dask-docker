@@ -20,15 +20,32 @@ jobs:
       #     org: "conda-forge"
       #     package: "dask"
 
-      - name: Find and Replace Release
+      - name: Update README
         id: test
         uses: jacobtomlinson/gha-find-replace@v2
         with:
-          include: 'README.md|.github/workflows/build.yml|build/docker-compose.yml'
+          include: "README.md"
           find: "release: .*"
           replace: 'release: "2022.5.1"'
-
       - run: echo ${{ steps.test.outputs.modifiedFiles }}
+
+      - name: Update .github/workflows/build.yml
+        id: test2
+        uses: jacobtomlinson/gha-find-replace@v2
+        with:
+          include: "".github/workflows/build.yml"
+          find: "release: .*"
+          replace: 'release: "2022.5.1"'
+      - run: echo ${{ steps.test2.outputs.modifiedFiles }}
+  
+      - name: Update build/docker-compose.yml
+        id: test3
+        uses: jacobtomlinson/gha-find-replace@v2
+        with:
+          include: "build/docker-compose.yml"
+          find: "release: .*"
+          replace: 'release: "2022.5.1"'
+      - run: echo ${{ steps.test3.outputs.modifiedFiles }}
 
       # - name: Create Pull Request
       #   uses: peter-evans/create-pull-request@v3
