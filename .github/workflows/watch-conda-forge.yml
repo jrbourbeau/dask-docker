@@ -33,7 +33,7 @@ jobs:
         id: test2
         uses: jacobtomlinson/gha-find-replace@v2
         with:
-          include: "".github/workflows/build.yml"
+          include: ".github/workflows/build.yml"
           find: "release: .*"
           replace: 'release: "2022.5.1"'
       - run: echo ${{ steps.test2.outputs.modifiedFiles }}
