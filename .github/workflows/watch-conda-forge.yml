@@ -1,6 +1,7 @@
 name: Check for new versions of Dask on Conda Forge
 
 on:
+  push:
   schedule:
     - cron: "0 * * * *"
 
@@ -12,31 +13,31 @@ jobs:
     steps:
       - uses: actions/checkout@v2
 
-      - name: Get latest Dask version
-        id: latest_version
-        uses: jacobtomlinson/gha-anaconda-package-version@0.1.1
-        with:
-          org: "conda-forge"
-          package: "dask"
+      # - name: Get latest Dask version
+      #   id: latest_version
+      #   uses: jacobtomlinson/gha-anaconda-package-version@0.1.1
+      #   with:
+      #     org: "conda-forge"
+      #     package: "dask"
 
       - name: Find and Replace Release
-        uses: jacobtomlinson/gha-find-replace@0.1.1
+        uses: jacobtomlinson/gha-find-replace@v2
         with:
-          include: 'README\.md|\.github\/workflows\/build\.yml|build\/docker-compose\.yml'
+          include: 'README.md|.github/workflows/build.yml|build/docker-compose.yml'
           find: "release: .*"
-          replace: 'release: "${{ steps.latest_version.outputs.version }}"'
+          replace: 'release: "2022.5.1"'
 
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v3
-        with:
-          token: ${{ secrets.DASK_BOT_TOKEN }}
-          commit-message: "Update Dask version to ${{ steps.latest_version.outputs.version }}"
-          title: "Update Dask version to ${{ steps.latest_version.outputs.version }}"
-          reviewers: "jacobtomlinson"
-          labels: "automerge"
-          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-          branch: "upgrade-dask-version"
-          body: |
-            A new Dask version has been detected.
+      # - name: Create Pull Request
+      #   uses: peter-evans/create-pull-request@v3
+      #   with:
+      #     token: ${{ secrets.DASK_BOT_TOKEN }}
+      #     commit-message: "Update Dask version to ${{ steps.latest_version.outputs.version }}"
+      #     title: "Update Dask version to ${{ steps.latest_version.outputs.version }}"
+      #     reviewers: "jacobtomlinson"
+      #     labels: "automerge"
+      #     author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+      #     branch: "upgrade-dask-version"
+      #     body: |
+      #       A new Dask version has been detected.
 
-            Updated `Dockerfile`s to use `${{ steps.latest_version.outputs.version }}`.
+      #       Updated `Dockerfile`s to use `${{ steps.latest_version.outputs.version }}`.
