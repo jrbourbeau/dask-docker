@@ -11,7 +11,7 @@ ENV PYTHON_VERSION=${python}
 ENV DASK_VERSION=${release}
 
 RUN mamba install -y \
-    # mamba >= 0.27.0 \
+    mamba >= 0.27.0 \
     python=${PYTHON_VERSION} \
     nomkl \
     cmake \
