@@ -11,15 +11,15 @@ ENV PYTHON_VERSION=${python}
 ENV DASK_VERSION=${release}
 
 RUN mamba install -y \
-    mamba >= 0.27.0 \
+    # mamba >= 0.27.0 \
     python=${PYTHON_VERSION} \
     nomkl \
     cmake \
     cytoolz \
     dask==${DASK_VERSION} \
-    lz4 \
-    numpy \
-    pandas \
+    # lz4 \
+    # numpy \
+    # pandas \
     # tini \
     cachey \
     streamz \
