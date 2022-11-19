@@ -11,18 +11,12 @@ ENV PYTHON_VERSION=${python}
 ENV DASK_VERSION=${release}
 
 RUN mamba install -y \
-    "mamba>=0.27.0" \
     python=${PYTHON_VERSION} \
     nomkl \
     cmake \
-    dask=${DASK_VERSION} \
-    # lz4 \
-    # numpy \
-    # pandas \
-    # tini \
+    dask==${DASK_VERSION} \
     cachey \
     streamz \
-    # openssl=1.1.1 \
     && mamba clean -tipy \
     && find /opt/conda/ -type f,l -name '*.a' -delete \
     && find /opt/conda/ -type f,l -name '*.pyc' -delete \
