@@ -21,7 +21,7 @@ RUN mamba install -y \
     lz4 \
     numpy \
     pandas \
-    tini==0.18.0 \
+    tini \
     cachey \
     streamz \
     && mamba clean -tipy \
