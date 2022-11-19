@@ -15,7 +15,6 @@ RUN mamba install -y \
     python=${PYTHON_VERSION} \
     nomkl \
     cmake \
-    python-blosc \
     cytoolz \
     dask==${DASK_VERSION} \
     lz4 \
