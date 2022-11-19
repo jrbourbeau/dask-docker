@@ -20,10 +20,10 @@ RUN mamba install -y \
     lz4 \
     numpy \
     pandas \
-    tini \
+    # tini \
     cachey \
     streamz \
-    openssl=1.1.1 \
+    # openssl=1.1.1 \
     && mamba clean -tipy \
     && find /opt/conda/ -type f,l -name '*.a' -delete \
     && find /opt/conda/ -type f,l -name '*.pyc' -delete \
